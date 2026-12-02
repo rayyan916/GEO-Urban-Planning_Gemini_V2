@@ -104,25 +104,25 @@
         </section>
 
         <!-- Game Screen -->
-        <section id="game-screen" class="hidden w-full h-full flex-col lg:flex-row gap-2 md:gap-4 max-w-6xl mx-auto overflow-hidden">
+        <section id="game-screen" class="hidden w-full h-full flex-col md:flex-row gap-2 md:gap-4 max-w-6xl mx-auto overflow-hidden">
             
             <!-- Left/Top Panel: Stats -->
-            <div class="w-full lg:w-[28%] xl:w-1/4 bg-white rounded-xl shadow-md p-2 md:p-4 lg:p-5 border-t-4 border-green-500 flex flex-col flex-shrink-0 z-10">
-                <div class="flex justify-between items-center border-b border-gray-100 pb-1 md:pb-2 mb-2 lg:mb-4">
+            <div class="w-full md:w-[32%] lg:w-[28%] xl:w-1/4 bg-white rounded-xl shadow-md p-2 md:p-4 lg:p-5 border-t-4 border-green-500 flex flex-col flex-shrink-0 z-10 md:h-full md:overflow-y-auto">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-1 md:pb-2 mb-2 md:mb-4">
                     <h2 class="font-bold text-sm md:text-lg lg:text-xl text-gray-800">城市指標</h2>
-                    <span id="progress-text" class="text-xs bg-green-100 text-green-800 px-2 py-0.5 lg:px-3 lg:py-1 rounded-full font-bold">1 / 25</span>
+                    <span id="progress-text" class="text-xs bg-green-100 text-green-800 px-2 py-0.5 md:px-3 md:py-1 rounded-full font-bold">1 / 25</span>
                 </div>
-                <!-- 網格在手機版顯示 3 列，桌面版 1 列 -->
-                <div class="grid grid-cols-3 lg:grid-cols-1 gap-1.5 md:gap-3" id="stats-container">
+                <!-- 網格在手機版顯示 3 列，平板及桌面版顯示 1 列 -->
+                <div class="grid grid-cols-3 md:grid-cols-1 gap-1.5 md:gap-2.5 lg:gap-3" id="stats-container">
                     <!-- Stats will be generated here -->
                 </div>
             </div>
 
             <!-- Right/Bottom Panel: Questions -->
-            <div class="w-full lg:flex-1 bg-white rounded-xl shadow-md p-3 md:p-6 flex flex-col flex-grow min-h-0 relative overflow-hidden">
+            <div class="w-full md:flex-1 bg-white rounded-xl shadow-md p-3 md:p-6 flex flex-col flex-grow min-h-0 md:h-full relative overflow-hidden">
                 <div id="question-container" class="slide-up flex flex-col h-full overflow-y-auto scrollbar-hide pr-1">
                     <div class="flex-shrink-0 mb-2 md:mb-4">
-                        <span id="q-number" class="text-[10px] md:text-xs font-bold tracking-wider text-gray-400 uppercase hidden lg:block">發展情境</span>
+                        <span id="q-number" class="text-[10px] md:text-xs font-bold tracking-wider text-gray-400 uppercase hidden md:block">發展情境</span>
                         <h3 id="q-title" class="text-base md:text-xl lg:text-2xl font-bold text-gray-800 mt-1 mb-1 md:mb-2 leading-snug">問題標題</h3>
                         <p id="q-scenario" class="text-gray-600 text-sm md:text-base lg:text-lg mb-2 md:mb-4 leading-relaxed">情境描述</p>
                         
@@ -134,7 +134,7 @@
                         </div>
                     </div>
 
-                    <div id="choices-container" class="space-y-2 md:space-y-3 mt-auto flex-shrink-0 pb-1">
+                    <div id="choices-container" class="space-y-2 md:space-y-3 mt-2 md:mt-4 flex-shrink-0 pb-1">
                         <!-- Choices generated here -->
                     </div>
                 </div>
@@ -142,7 +142,7 @@
         </section>
 
         <!-- End Screen -->
-        <section id="end-screen" class="hidden bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl p-6 md:p-8 max-w-4xl w-full text-center h-[95%] md:h-auto flex flex-col justify-start md:justify-center overflow-y-auto mx-auto relative border border-gray-100">
+        <section id="end-screen" class="hidden bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl p-6 md:p-8 max-w-4xl w-full text-center max-h-full flex-col justify-start overflow-y-auto mx-auto relative border border-gray-100">
             <div class="m-auto w-full flex flex-col items-center">
                 <div id="end-icon" class="mb-4 md:mb-6 w-full max-w-3xl mx-auto flex justify-center">
                     <!-- Icon/Image injected by JS -->
@@ -440,15 +440,15 @@
                 // 將「與」字去掉以縮短手機版顯示名稱，例如「環境與健康」變成「環境健康」
                 const shortName = data.name.replace("與", "");
                 container.innerHTML += `
-                    <div class="bg-gray-50 p-1.5 md:p-2 lg:p-3 rounded-lg border border-gray-100 relative flex flex-col justify-center">
-                        <div class="flex justify-between items-center mb-1 lg:mb-1.5">
+                    <div class="bg-gray-50 p-1.5 md:p-2.5 lg:p-3 rounded-lg border border-gray-100 relative flex flex-col justify-center">
+                        <div class="flex justify-between items-center mb-1 md:mb-1.5">
                             <span class="text-[10px] md:text-xs lg:text-sm font-bold text-gray-700 flex items-center leading-none">
-                                <i class="fas ${data.icon} w-3 lg:w-5 text-center mr-0.5 lg:mr-1"></i> <span class="tracking-tighter lg:tracking-normal truncate max-w-[45px] sm:max-w-none">${shortName}</span>
+                                <i class="fas ${data.icon} w-3 md:w-5 text-center mr-0.5 md:mr-1"></i> <span class="tracking-tighter md:tracking-normal truncate max-w-[45px] sm:max-w-none">${shortName}</span>
                             </span>
                             <span class="text-[10px] md:text-sm font-black ${data.text} leading-none" id="score-text-${key}">${scores[key]}</span>
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1 md:h-1.5 lg:h-2">
-                            <div class="${data.color} h-1 md:h-1.5 lg:h-2 rounded-full stat-bar" id="score-bar-${key}" style="width: ${scores[key]}%"></div>
+                        <div class="w-full bg-gray-200 rounded-full h-1 md:h-2">
+                            <div class="${data.color} h-1 md:h-2 rounded-full stat-bar" id="score-bar-${key}" style="width: ${scores[key]}%"></div>
                         </div>
                     </div>
                 `;
@@ -457,8 +457,9 @@
 
         function startGame() {
             document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('game-screen').classList.remove('hidden');
-            document.getElementById('game-screen').classList.add('fade-in');
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex', 'fade-in');
             initUI();
             loadQuestion();
         }
@@ -542,71 +543,109 @@
         }
 
         function calculateEnding() {
-            document.getElementById('game-screen').classList.add('hidden');
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.classList.add('hidden');
+            gameScreen.classList.remove('flex');
             const endScreen = document.getElementById('end-screen');
             endScreen.classList.remove('hidden');
-            endScreen.classList.add('fade-in');
+            endScreen.classList.add('flex', 'fade-in');
 
             const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
             document.getElementById('final-total-score').innerText = totalScore;
 
-            // Generate final stats summary
+            // 產生最終六大指標摘要
             const finalStatsContainer = document.getElementById('final-stats');
             finalStatsContainer.innerHTML = '';
             for (const [key, data] of Object.entries(statConfig)) {
-                let statusColor = scores[key] < 30 ? 'text-red-600 font-bold' : (scores[key] >= 50 ? 'text-green-600' : 'text-yellow-600');
+                const val = scores[key];
+                const isLow = val < 30;
                 finalStatsContainer.innerHTML += `
-                    <div class="bg-white p-2 md:p-3 rounded-lg border shadow-sm ${scores[key] < 30 ? 'border-red-300 bg-red-50' : 'border-gray-100'}">
-                        <div class="text-[10px] md:text-xs text-gray-500 mb-0.5 md:mb-1"><i class="fas ${data.icon}"></i> ${data.name}</div>
-                        <div class="text-lg md:text-xl font-black ${statusColor}">${scores[key]}</div>
+                    <div class="bg-gray-50 p-2 md:p-3 rounded-xl border ${isLow ? 'border-red-300 bg-red-50' : 'border-gray-100'} flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[11px] md:text-xs font-bold text-gray-700 flex items-center">
+                                <i class="fas ${data.icon} mr-1 ${data.text}"></i>
+                                <span class="truncate">${data.name}</span>
+                            </span>
+                            <span class="text-xs md:text-sm font-black ${isLow ? 'text-red-600' : data.text}">${val}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="${isLow ? 'bg-red-500' : data.color} h-1.5 rounded-full" style="width: ${val}%"></div>
+                        </div>
                     </div>
                 `;
             }
 
-            // Determine Ending Logic based on rules
-            let title = "";
-            let desc = "";
-            let imageUrl = "";
+            // 結局定義（已對應正確的插圖連結）
+            const endings = {
+                best: {
+                    title: "結局一：宜居典範新市鎮",
+                    desc: "星悅新市鎮成功提供足夠房屋、鐵路、學校、診所、公園和就業機會。居民可在區內生活、工作和休閒，交通暢達，綠化空間充足。新市鎮被譽為香港未來新市鎮的典範。",
+                    img: "https://i.postimg.cc/fR65n1XP/Urban-Ending-01-Model-Planning-yi-ju-dian-fan-xin-shi-zhen-1.png"
+                },
+                neutral: {
+                    title: "結局二：實用但仍有改善空間",
+                    desc: "新市鎮大致能運作，居民有屋住、有交通、有基本設施，但部分地區可能較擠迫、通勤時間較長，或休憩空間不足。政府需要在未來十年持續改善社區設施和公共交通。",
+                    img: "https://i.postimg.cc/dVznPgd4/Urban-Ending-02-Well-Planned-shi-yong-dan-reng-dai-gai-shan-de-xiang-gang-xin-shi-zhen-2.png"
+                },
+                traffic: {
+                    title: "結局三：交通噩夢新市鎮",
+                    desc: "雖然新市鎮提供了大量住宅，但居民每天需要長時間跨區上班和上學。巴士和道路嚴重擠塞，空氣污染上升，居民滿意度下降。這反映新市鎮若缺乏「基建先行」和就業配套，容易變成「睡城」。",
+                    img: "https://i.postimg.cc/htHMWNxC/Urban-Ending-03-Traffic-Jam-jiao-tong-e-meng-xin-shi-zhen-3.png"
+                },
+                pollution: {
+                    title: "結局四：污染與健康危機",
+                    desc: "工業廢氣、交通噪音和塵埃影響住宅、學校及醫院。居民經常投訴空氣質素差，健康問題增加，樓價和社區活力下降。這顯示土地用途之間的緩衝區非常重要。",
+                    img: "https://i.postimg.cc/3xP95zpF/Urban-Ending-04-Industry-gong-ye-qu-jin-lin-zhu-zhai-4.png"
+                },
+                community: {
+                    title: "結局五：配套不足的「孤島社區」",
+                    desc: "新市鎮雖有大量住宅，但缺乏學校、診所、社區會堂、公園和長者服務。居民需跨區上學、就醫和休閒，社區歸屬感低，長者和家庭生活壓力大。均衡社區需要適時提供多元化社區設施。",
+                    img: "https://i.postimg.cc/W3Vntr5t/Urban-Ending-06-Lacking-Facilities-pei-tao-bu-zu-de-gu-dao-she-qu-6.png"
+                },
+                finance: {
+                    title: "結局六：財政崩潰",
+                    desc: "新市鎮規劃藍圖美好，但工程開支遠超預算。鐵路、醫院、學校和公園未能如期完成，部分土地長期空置，居民對政府失去信心。城市規劃必須在理想、需要和資源之間取得平衡。",
+                    img: "https://i.postimg.cc/3RhBWptN/Urban-Ending-05-Finance-Collapse-cai-zheng-beng-kui-5.png"
+                },
+                ecology: {
+                    title: "結局七：生態破壞與氣候風險",
+                    desc: "暴雨後新市鎮出現水浸，山坡發生山泥傾瀉，河流生態受破壞。居民開始質疑發展模式是否可持續。這結局提醒玩家：新市鎮發展應保留自然緩衝、綠化帶和防洪空間。",
+                    img: "https://i.postimg.cc/PxH4NZSv/Urban-Ending-07-Bad-Environment-xiang-gang-yu-hou-hong-zai-yu-shan-ni-qing-xie-7.png"
+                }
+            };
 
-            if (scores.fin < 30) {
-                title = "財政崩潰";
-                imageUrl = "https://i.postimg.cc/3RhBWptN/Urban-Ending-05-Finance-Collapse-cai-zheng-beng-kui-5.png";
-                desc = "新市鎮規劃藍圖美好，但工程開支遠超預算。鐵路、醫院、學校和公園未能如期完成，部分土地長期空置，居民對政府失去信心。城市規劃必須在理想、需要和資源之間取得平衡。";
+            // 根據分數與關鍵規劃錯誤判定結局
+            const allAbove50 = Object.values(scores).every(v => v >= 50);
+            const hasSeverePollutionError = flags.has("industrial_near_residential") || flags.has("hospital_near_industrial");
+            const hasEcoError = flags.has("destroy_wetland") || flags.has("destroy_slope") || flags.has("ignore_flood");
+
+            let result = endings.neutral;
+
+            if (scores.env < 40 && hasEcoError) {
+                result = endings.ecology;
+            } else if (scores.env < 30 || hasSeverePollutionError) {
+                result = endings.pollution;
+            } else if (scores.fin < 30) {
+                result = endings.finance;
             } else if (scores.trans < 30) {
-                title = "交通噩夢新市鎮";
-                imageUrl = "https://i.postimg.cc/htHMWNxC/Urban-Ending-03-Traffic-Jam-jiao-tong-e-meng-xin-shi-zhen-3.png";
-                desc = "雖然新市鎮提供了大量住宅，但居民每天需要長時間跨區上班和上學。巴士和道路嚴重擠塞，空氣污染上升，居民滿意度下降。這反映新市鎮若缺乏「基建先行」和就業配套，容易變成「睡城」。";
-            } else if (scores.env < 30 || flags.has("industrial_near_residential") || flags.has("hospital_near_industrial")) {
-                title = "污染與健康危機";
-                imageUrl = "https://i.postimg.cc/3xP95zpF/Urban-Ending-04-Industry-gong-ye-qu-jin-lin-zhu-zhai-4.png";
-                desc = "工業廢氣、交通噪音和塵埃影響住宅、學校及醫院。居民經常投訴空氣質素差，健康問題增加，樓價和社區活力下降。這顯示土地用途之間的緩衝區非常重要。";
+                result = endings.traffic;
             } else if (scores.comm < 30) {
-                title = "配套不足的「孤島社區」";
-                imageUrl = "https://i.postimg.cc/W3Vntr5t/Urban-Ending-06-Lacking-Facilities-pei-tao-bu-zu-de-gu-dao-she-qu-6.png";
-                desc = "新市鎮雖有大量住宅，但缺乏學校、診所、社區會堂、公園和長者服務。居民需跨區上學、就醫和休閒，社區歸屬感低，長者和家庭生活壓力大。均衡社區需要適時提供多元化社區設施。";
-            } else if (scores.env < 40 && (flags.has("destroy_wetland") || flags.has("destroy_slope") || flags.has("ignore_flood"))) {
-                title = "生態破壞與氣候風險";
-                imageUrl = "https://i.postimg.cc/PxH4NZSv/Urban-Ending-07-Bad-Environment-xiang-gang-yu-hou-hong-zai-yu-shan-ni-qing-xie-7.png";
-                desc = "暴雨後新市鎮出現水浸，山坡發生山泥傾瀉，河流生態受破壞。居民開始質疑發展模式是否可持續。這結局提醒玩家：新市鎮發展應保留自然緩衝、綠化帶和防洪空間。";
-            } else if (totalScore >= 360 && Object.values(scores).every(val => val >= 50)) {
-                title = "宜居典範新市鎮";
-                imageUrl = "https://i.postimg.cc/fR65n1XP/Urban-Ending-01-Model-Planning-yi-ju-dian-fan-xin-shi-zhen-1.png";
-                desc = "星悅新市鎮成功提供足夠房屋、鐵路、學校、診所、公園和就業機會。居民可在區內生活、工作和休閒，交通暢達，綠化空間充足。新市鎮被譽為香港未來新市鎮的典範。";
-            } else if (totalScore >= 300 && Object.values(scores).every(val => val >= 30)) {
-                title = "實用但仍有改善空間";
-                imageUrl = "https://i.postimg.cc/dVznPgd4/Urban-Ending-02-Well-Planned-shi-yong-dan-reng-dai-gai-shan-de-xiang-gang-xin-shi-zhen-2.png";
-                desc = "新市鎮大致能運作，居民有屋住、有交通、有基本設施，但部分地區可能較擠迫、通勤時間較長，或休憩空間不足。政府需要在未来十年持續改善社區設施和公共交通。";
+                result = endings.community;
+            } else if (totalScore >= 360 && allAbove50 && !hasSeverePollutionError) {
+                result = endings.best;
             } else {
-                // Fallback catch-all if scores are erratic but don't hit bottom thresholds
-                title = "失衡的發展區";
-                imageUrl = "https://i.postimg.cc/dVznPgd4/Urban-Ending-02-Well-Planned-shi-yong-dan-reng-dai-gai-shan-de-xiang-gang-xin-shi-zhen-2.png";
-                desc = "新市鎮勉強落成，但各項發展極不平衡。雖然某些範疇表現突出，但由於忽略了其他基礎需要，居民生活質素受到一定影響。規劃師需要更全面地考量各項城市指標。";
+                result = endings.neutral;
             }
 
-            // 修改圖片的樣式：移除固定高度及 object-cover，改為 h-auto 與 object-contain，讓插畫能100%原比例完整顯示
-            document.getElementById('end-icon').innerHTML = `<img src="${imageUrl}" alt="${title}" class="w-full max-w-2xl h-auto max-h-[40vh] md:max-h-[50vh] object-contain rounded-xl shadow-lg border-2 md:border-4 border-white mb-2 mx-auto bg-gray-50">`;
-            document.getElementById('end-title').innerText = title;
-            document.getElementById('end-desc').innerText = desc;
+            // 更新結局畫面內容（使用 object-contain 確保插圖完整展示）
+            document.getElementById('end-title').innerText = result.title;
+            document.getElementById('end-desc').innerText = result.desc;
+            document.getElementById('end-icon').innerHTML = `
+                <img src="${result.img}"
+                     alt="${result.title}"
+                     class="w-full h-auto max-h-[45vh] object-contain rounded-xl shadow-md border border-gray-200 bg-gray-50"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x450/e2e8f0/475569?text=${encodeURIComponent(result.title)}';">
+            `;
         }
     </script>
 </body>
