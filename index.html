@@ -104,25 +104,25 @@
         </section>
 
         <!-- Game Screen -->
-        <section id="game-screen" class="hidden w-full h-full flex-col lg:flex-row gap-2 md:gap-4 max-w-6xl mx-auto overflow-hidden">
+        <section id="game-screen" class="hidden w-full h-full flex-col md:flex-row gap-2 md:gap-4 max-w-6xl mx-auto overflow-hidden">
             
             <!-- Left/Top Panel: Stats -->
-            <div class="w-full lg:w-[28%] xl:w-1/4 bg-white rounded-xl shadow-md p-2 md:p-4 lg:p-5 border-t-4 border-green-500 flex flex-col flex-shrink-0 z-10">
-                <div class="flex justify-between items-center border-b border-gray-100 pb-1 md:pb-2 mb-2 lg:mb-4">
+            <div class="w-full md:w-[32%] lg:w-[28%] xl:w-1/4 bg-white rounded-xl shadow-md p-2 md:p-4 lg:p-5 border-t-4 border-green-500 flex flex-col flex-shrink-0 z-10 md:h-full md:overflow-y-auto">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-1 md:pb-2 mb-2 md:mb-4">
                     <h2 class="font-bold text-sm md:text-lg lg:text-xl text-gray-800">城市指標</h2>
-                    <span id="progress-text" class="text-xs bg-green-100 text-green-800 px-2 py-0.5 lg:px-3 lg:py-1 rounded-full font-bold">1 / 25</span>
+                    <span id="progress-text" class="text-xs bg-green-100 text-green-800 px-2 py-0.5 md:px-3 md:py-1 rounded-full font-bold">1 / 25</span>
                 </div>
-                <!-- 網格在手機版顯示 3 列，桌面版 1 列 -->
-                <div class="grid grid-cols-3 lg:grid-cols-1 gap-1.5 md:gap-3" id="stats-container">
+                <!-- 網格在手機版顯示 3 列，平板及桌面版顯示 1 列 -->
+                <div class="grid grid-cols-3 md:grid-cols-1 gap-1.5 md:gap-2.5 lg:gap-3" id="stats-container">
                     <!-- Stats will be generated here -->
                 </div>
             </div>
 
             <!-- Right/Bottom Panel: Questions -->
-            <div class="w-full lg:flex-1 bg-white rounded-xl shadow-md p-3 md:p-6 flex flex-col flex-grow min-h-0 relative overflow-hidden">
+            <div class="w-full md:flex-1 bg-white rounded-xl shadow-md p-3 md:p-6 flex flex-col flex-grow min-h-0 md:h-full relative overflow-hidden">
                 <div id="question-container" class="slide-up flex flex-col h-full overflow-y-auto scrollbar-hide pr-1">
                     <div class="flex-shrink-0 mb-2 md:mb-4">
-                        <span id="q-number" class="text-[10px] md:text-xs font-bold tracking-wider text-gray-400 uppercase hidden lg:block">發展情境</span>
+                        <span id="q-number" class="text-[10px] md:text-xs font-bold tracking-wider text-gray-400 uppercase hidden md:block">發展情境</span>
                         <h3 id="q-title" class="text-base md:text-xl lg:text-2xl font-bold text-gray-800 mt-1 mb-1 md:mb-2 leading-snug">問題標題</h3>
                         <p id="q-scenario" class="text-gray-600 text-sm md:text-base lg:text-lg mb-2 md:mb-4 leading-relaxed">情境描述</p>
                         
@@ -440,15 +440,15 @@
                 // 將「與」字去掉以縮短手機版顯示名稱，例如「環境與健康」變成「環境健康」
                 const shortName = data.name.replace("與", "");
                 container.innerHTML += `
-                    <div class="bg-gray-50 p-1.5 md:p-2 lg:p-3 rounded-lg border border-gray-100 relative flex flex-col justify-center">
-                        <div class="flex justify-between items-center mb-1 lg:mb-1.5">
+                    <div class="bg-gray-50 p-1.5 md:p-2.5 lg:p-3 rounded-lg border border-gray-100 relative flex flex-col justify-center">
+                        <div class="flex justify-between items-center mb-1 md:mb-1.5">
                             <span class="text-[10px] md:text-xs lg:text-sm font-bold text-gray-700 flex items-center leading-none">
-                                <i class="fas ${data.icon} w-3 lg:w-5 text-center mr-0.5 lg:mr-1"></i> <span class="tracking-tighter lg:tracking-normal truncate max-w-[45px] sm:max-w-none">${shortName}</span>
+                                <i class="fas ${data.icon} w-3 md:w-5 text-center mr-0.5 md:mr-1"></i> <span class="tracking-tighter md:tracking-normal truncate max-w-[45px] sm:max-w-none">${shortName}</span>
                             </span>
                             <span class="text-[10px] md:text-sm font-black ${data.text} leading-none" id="score-text-${key}">${scores[key]}</span>
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1 md:h-1.5 lg:h-2">
-                            <div class="${data.color} h-1 md:h-1.5 lg:h-2 rounded-full stat-bar" id="score-bar-${key}" style="width: ${scores[key]}%"></div>
+                        <div class="w-full bg-gray-200 rounded-full h-1 md:h-2">
+                            <div class="${data.color} h-1 md:h-2 rounded-full stat-bar" id="score-bar-${key}" style="width: ${scores[key]}%"></div>
                         </div>
                     </div>
                 `;
@@ -457,8 +457,9 @@
 
         function startGame() {
             document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('game-screen').classList.remove('hidden');
-            document.getElementById('game-screen').classList.add('fade-in');
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex', 'fade-in');
             initUI();
             loadQuestion();
         }
@@ -542,12 +543,12 @@
         }
 
         function calculateEnding() {
-            document.getElementById('game-screen').classList.add('hidden');
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.classList.add('hidden');
+            gameScreen.classList.remove('flex');
             const endScreen = document.getElementById('end-screen');
             endScreen.classList.remove('hidden');
-            endScreen.classList.add('fade-in');
-
-            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+            endScreen.classList.add('flex', 'fade-in');
             document.getElementById('final-total-score').innerText = totalScore;
 
             // Generate final stats summary
